@@ -134,18 +134,7 @@ export default function PosterEditor() {
     const downloader = format === 'png' ? htmlToImage.toPng : htmlToImage.toJpeg;
     const extension = format === 'png' ? 'png' : 'jpg';
 
-    const options = {
-      cacheBust: true,
-      pixelRatio: 2,
-      width: 1080,
-      height: 1080,
-      fetchRequestInit: {
-        mode: 'cors' as RequestMode,
-        credentials: 'omit' as RequestCredentials,
-      }
-    };
-
-    downloader(posterRef.current, options)
+    downloader(posterRef.current, { cacheBust: true, pixelRatio: 2, width: 1080, height: 1080 })
       .then((dataUrl) => {
         const link = document.createElement('a')
         link.download = `poster-${studentName.toLowerCase().replace(/ /g, '-')}.${extension}`

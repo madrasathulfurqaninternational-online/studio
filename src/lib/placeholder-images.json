@@ -1,3 +1,40 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "template1",
+      "description": "Islamic Arch",
+      "imageUrl": "https://images.unsplash.com/photo-1606981693736-62d6c4954ba5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxpc2xhbWljJTIwYXJjaGl0ZWN0dXJlfGVufDB8fHx8MTc2NTk4MzU3MXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "islamic architecture"
+    },
+    {
+      "id": "template2",
+      "description": "Blue Mosaic",
+      "imageUrl": "https://images.unsplash.com/photo-1731769197692-e744499e021b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxibHVlJTIwbW9zYWljfGVufDB8fHx8MTc2NTk4MzU3MXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "blue mosaic"
+    },
+    {
+      "id": "template3",
+      "description": "Golden Calligraphy",
+      "imageUrl": "https://images.unsplash.com/photo-1761474758377-7818da2add21?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxnb2xkZW4lMjBjYWxsaWdyYXBoeXxlbnwwfHx8fDE3NjU5ODM1NzF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "golden calligraphy"
+    },
+    {
+      "id": "template4",
+      "description": "Minimalist Green",
+      "imageUrl": "https://images.unsplash.com/photo-1751228385893-f0fa3dd493f3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxtaW5pbWFsaXN0JTIwZ3JlZW58ZW58MHx8fHwxNzY1OTgzNTcxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "minimalist green"
+    },
+    {
+      "id": "template5",
+      "description": "Night Sky",
+      "imageUrl": "https://images.unsplash.com/photo-1444080748397-f442aa95c3e5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxuaWdodCUyMHNreXxlbnwwfHx8fDE3NjU5Nzg5MzN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "night sky"
+    },
+    {
+      "id": "template6",
+      "description": "Desert Dune",
+      "imageUrl": "https://images.unsplash.com/photo-1743449203926-4f05108c60ae?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxkZXNlcnQlMjBkdW5lfGVufDB8fHx8MTc2NTk4MzU3MXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "desert dune"
+    }
+  ]
 }

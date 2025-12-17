@@ -46,7 +46,7 @@ const getLayoutStyles = (layoutDesc: string) => {
   // Default layout
   return {
     container: "p-10 flex flex-col",
-    photo: "relative w-full aspect-square rounded-lg shadow-lg border-4 border-white overflow-hidden",
+    photo: "relative w-2/3 mx-auto aspect-square rounded-lg shadow-lg border-4 border-white overflow-hidden",
     name: "text-6xl font-bold mt-8",
     class: "text-3xl",
     place: "text-2xl mt-auto pt-4",

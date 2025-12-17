@@ -1,6 +1,12 @@
 {
   "placeholderImages": [
     {
+      "id": "new-buds",
+      "description": "New Buds",
+      "imageUrl": "https://images.unsplash.com/photo-1589312133722-eab40c686ebb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxncmVlbiUyMG5hdHVyZXxlbnwwfHx8fDE3NjU5OTE4MjZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "green nature"
+    },
+    {
       "id": "template1",
       "description": "Islamic Arch",
       "imageUrl": "https://images.unsplash.com/photo-1606981693736-62d6c4954ba5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxpc2xhbWljJTIwYXJjaGl0ZWN0dXJlfGVufDB8fHx8MTc2NTk4MzU3MXww&ixlib=rb-4.1.0&q=80&w=1080",

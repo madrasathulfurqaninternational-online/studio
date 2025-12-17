@@ -111,18 +111,35 @@ export default function PosterEditor() {
   };
   
   const handleShare = async () => {
+    if (!posterRef.current) {
+        toast({ title: "Error", description: "Poster element not found.", variant: "destructive" });
+        return;
+    }
+
     if (navigator.share) {
-      try {
-        await navigator.share({
-          title: 'Student Poster',
-          text: `Check out this poster for ${studentName}!`,
-        });
-      } catch (error) {
-        console.error('Error sharing:', error);
-        toast({ title: "Share Failed", description: "Could not share the poster.", variant: "destructive" });
-      }
+        try {
+            const dataUrl = await htmlToImage.toPng(posterRef.current, { cacheBust: true, pixelRatio: 1 });
+            const blob = await (await fetch(dataUrl)).blob();
+            const file = new File([blob], `poster-${studentName.toLowerCase().replace(/ /g, '-')}.png`, { type: 'image/png' });
+            
+            if (navigator.canShare && navigator.canShare({ files: [file] })) {
+                await navigator.share({
+                    files: [file],
+                    title: 'Student Poster',
+                    text: `Check out this poster for ${studentName}!`,
+                });
+            } else {
+                toast({ title: "Sharing files not supported", description: "Your browser does not support sharing files.", variant: "destructive" });
+            }
+        } catch (error: any) {
+            console.error('Error sharing:', error);
+            // Don't show a toast for user-cancelled shares
+            if (error.name !== 'AbortError') {
+              toast({ title: "Share Failed", description: "Could not share the poster.", variant: "destructive" });
+            }
+        }
     } else {
-      toast({ title: "Share Not Available", description: "Your browser does not support the Web Share API." });
+        toast({ title: "Share Not Available", description: "Your browser does not support the Web Share API." });
     }
   };
 
@@ -134,7 +151,7 @@ export default function PosterEditor() {
     const downloader = format === 'png' ? htmlToImage.toPng : htmlToImage.toJpeg;
     const extension = format === 'png' ? 'png' : 'jpg';
 
-    downloader(posterRef.current, { cacheBust: true, pixelRatio: 2, width: 1080, height: 1080 })
+    downloader(posterRef.current, { cacheBust: true, pixelRatio: 2 })
       .then((dataUrl) => {
         const link = document.createElement('a')
         link.download = `poster-${studentName.toLowerCase().replace(/ /g, '-')}.${extension}`

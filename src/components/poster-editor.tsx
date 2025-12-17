@@ -28,7 +28,7 @@ export default function PosterEditor() {
   const [place, setPlace] = useState("Makkah");
   const [photo, setPhoto] = useState<string | null>("https://picsum.photos/seed/student1/400/400");
   const [placeHolderImages, setPlaceHolderImages] = useState<ImagePlaceholder[]>(defaultPlaceHolderImages);
-  const [selectedTemplate, setSelectedTemplate] = useState<ImagePlaceholder | null>(placeHolderImages[0] || null);
+  const [selectedTemplate, setSelectedTemplate] = useState<ImagePlaceholder | null>(placeHolderImages.find(p => p.id === 'new-buds-template') || placeHolderImages[0] || null);
   
   const [layoutSuggestions, setLayoutSuggestions] = useState<string[]>([]);
   const [selectedLayout, setSelectedLayout] = useState<string>("Default");

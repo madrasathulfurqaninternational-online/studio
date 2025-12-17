@@ -1,7 +1,7 @@
 {
   "placeholderImages": [
     {
-      "id": "new-buds",
+      "id": "new-buds-template",
       "description": "New Buds",
       "imageUrl": "https://images.unsplash.com/photo-1589312133722-eab40c686ebb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxncmVlbiUyMG5hdHVyZXxlbnwwfHx8fDE3NjU5OTE4MjZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "green nature"

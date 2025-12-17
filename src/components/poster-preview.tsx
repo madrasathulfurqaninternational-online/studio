@@ -1,3 +1,4 @@
+
 "use client";
 
 import { type ImagePlaceholder } from "@/lib/placeholder-images";
@@ -45,8 +46,8 @@ const getLayoutStyles = (layoutDesc: string) => {
   }
   // Default layout
   return {
-    container: "p-10 flex flex-col items-center justify-center text-center",
-    photo: "relative w-1/3 mx-auto aspect-square rounded-full shadow-lg border-4 border-white overflow-hidden",
+    container: "pt-20 px-10 flex flex-col items-center justify-start text-center",
+    photo: "relative w-1/4 mx-auto aspect-square rounded-full shadow-lg border-4 border-white overflow-hidden",
     name: "text-6xl font-bold mt-6",
     class: "text-3xl mt-2",
     place: "text-2xl mt-2",

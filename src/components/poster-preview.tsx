@@ -45,11 +45,11 @@ const getLayoutStyles = (layoutDesc: string) => {
   }
   // Default layout
   return {
-    container: "p-10 flex flex-col",
-    photo: "relative w-2/3 mx-auto aspect-square rounded-lg shadow-lg border-4 border-white overflow-hidden",
-    name: "text-6xl font-bold mt-8",
-    class: "text-3xl",
-    place: "text-2xl mt-auto pt-4",
+    container: "p-10 flex flex-col items-center justify-center text-center",
+    photo: "relative w-1/3 mx-auto aspect-square rounded-full shadow-lg border-4 border-white overflow-hidden",
+    name: "text-6xl font-bold mt-6",
+    class: "text-3xl mt-2",
+    place: "text-2xl mt-2",
   };
 };
 

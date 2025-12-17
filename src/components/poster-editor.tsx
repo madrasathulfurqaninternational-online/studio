@@ -3,7 +3,7 @@
 
 import { useState, useRef, useCallback } from "react";
 import * as htmlToImage from 'html-to-image';
-import { PlaceHolderImages, type ImagePlaceholder } from "@/lib/placeholder-images";
+import { PlaceHolderImages as defaultPlaceHolderImages, type ImagePlaceholder } from "@/lib/placeholder-images";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -12,7 +12,7 @@ import Image from "next/image";
 import { cn } from "@/lib/utils";
 import PosterPreview from "./poster-preview";
 import { RadioGroup, RadioGroupItem } from "./ui/radio-group";
-import { Download, Share2, Sparkles } from "lucide-react";
+import { Download, Share2, Sparkles, Upload } from "lucide-react";
 import { getLayoutSuggestions } from "@/app/actions";
 import { useToast } from "@/hooks/use-toast";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "./ui/tabs";
@@ -27,7 +27,8 @@ export default function PosterEditor() {
   const [className, setClassName] = useState("Class 5");
   const [place, setPlace] = useState("Makkah");
   const [photo, setPhoto] = useState<string | null>("https://picsum.photos/seed/student1/400/400");
-  const [selectedTemplate, setSelectedTemplate] = useState<ImagePlaceholder | null>(PlaceHolderImages[0] || null);
+  const [placeHolderImages, setPlaceHolderImages] = useState<ImagePlaceholder[]>(defaultPlaceHolderImages);
+  const [selectedTemplate, setSelectedTemplate] = useState<ImagePlaceholder | null>(placeHolderImages[0] || null);
   
   const [layoutSuggestions, setLayoutSuggestions] = useState<string[]>([]);
   const [selectedLayout, setSelectedLayout] = useState<string>("Default");
@@ -35,6 +36,7 @@ export default function PosterEditor() {
 
   const { toast } = useToast();
   const posterRef = useRef<HTMLDivElement>(null);
+  const templateUploadRef = useRef<HTMLInputElement>(null);
 
   const handlePhotoUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
@@ -42,6 +44,32 @@ export default function PosterEditor() {
       const reader = new FileReader();
       reader.onloadend = () => {
         setPhoto(reader.result as string);
+      };
+      reader.readAsDataURL(file);
+    }
+  };
+
+  const handleTemplateUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (file) {
+      if (file.size > 2 * 1024 * 1024) { // 2MB limit
+        toast({
+          title: "File too large",
+          description: "Please upload a template image smaller than 2MB.",
+          variant: "destructive",
+        });
+        return;
+      }
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        const newTemplate: ImagePlaceholder = {
+          id: `custom-${Date.now()}`,
+          description: file.name,
+          imageUrl: reader.result as string,
+          imageHint: 'custom upload'
+        };
+        setPlaceHolderImages(prev => [newTemplate, ...prev]);
+        setSelectedTemplate(newTemplate);
       };
       reader.readAsDataURL(file);
     }
@@ -163,12 +191,27 @@ export default function PosterEditor() {
           <TabsContent value="templates">
              <Card>
                 <CardHeader>
-                    <CardTitle>Choose a Template</CardTitle>
-                    <CardDescription>Select a design for your poster.</CardDescription>
+                    <div className="flex justify-between items-center">
+                        <div>
+                            <CardTitle>Choose a Template</CardTitle>
+                            <CardDescription>Select a design or upload your own.</CardDescription>
+                        </div>
+                        <Button variant="outline" onClick={() => templateUploadRef.current?.click()}>
+                            <Upload className="mr-2 h-4 w-4" />
+                            Upload
+                        </Button>
+                        <Input 
+                            type="file" 
+                            accept="image/jpeg,image/png" 
+                            ref={templateUploadRef} 
+                            onChange={handleTemplateUpload}
+                            className="hidden" 
+                        />
+                    </div>
                 </CardHeader>
                 <CardContent>
                     <div className="grid grid-cols-3 gap-4 max-h-[60vh] overflow-y-auto pr-2">
-                    {PlaceHolderImages.map((template) => (
+                    {placeHolderImages.map((template) => (
                         <div 
                         key={template.id} 
                         className={cn(

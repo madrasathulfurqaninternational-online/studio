@@ -134,7 +134,7 @@ export default function PosterEditor() {
     const downloader = format === 'png' ? htmlToImage.toPng : htmlToImage.toJpeg;
     const extension = format === 'png' ? 'png' : 'jpg';
 
-    downloader(posterRef.current, { cacheBust: true, pixelRatio: 2 })
+    downloader(posterRef.current, { cacheBust: true, pixelRatio: 2, width: 1080, height: 1080 })
       .then((dataUrl) => {
         const link = document.createElement('a')
         link.download = `poster-${studentName.toLowerCase().replace(/ /g, '-')}.${extension}`
@@ -225,9 +225,9 @@ export default function PosterEditor() {
                         <Image
                             src={template.imageUrl}
                             alt={template.description}
-                            width={400}
-                            height={500}
-                            className="aspect-[4/5] object-cover"
+                            width={1080}
+                            height={1080}
+                            className="aspect-square object-cover"
                             data-ai-hint={template.imageHint}
                         />
                         </div>
@@ -270,7 +270,7 @@ export default function PosterEditor() {
 
       {/* Right Column: Preview & Actions */}
       <div className="flex flex-col items-center">
-        <div className="w-full aspect-[4/5] max-w-lg" ref={posterRef}>
+        <div className="w-full aspect-square max-w-lg" ref={posterRef}>
           <PosterPreview 
             template={selectedTemplate}
             studentName={studentName}
@@ -289,3 +289,5 @@ export default function PosterEditor() {
     </div>
   );
 }
+
+    

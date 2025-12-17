@@ -169,21 +169,23 @@ export default function PosterEditor() {
                 <CardDescription>Enter the information for the poster.</CardDescription>
               </CardHeader>
               <CardContent className="space-y-4">
-                <div className="space-y-2">
-                  <Label htmlFor="student-name">Student Name</Label>
-                  <Input id="student-name" value={studentName} onChange={(e) => setStudentName(e.target.value)} placeholder="e.g., Abdullah" />
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="class-name">Class</Label>
-                  <Input id="class-name" value={className} onChange={(e) => setClassName(e.target.value)} placeholder="e.g., Class 3" />
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="place">Place</Label>
-                  <Input id="place" value={place} onChange={(e) => setPlace(e.target.value)} placeholder="e.g., Madinah" />
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="photo-upload">Student Photo</Label>
-                  <Input id="photo-upload" type="file" accept="image/*" onChange={handlePhotoUpload} className="text-sm file:text-sm"/>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
+                  <div className="space-y-2">
+                    <Label htmlFor="student-name">Student Name</Label>
+                    <Input id="student-name" value={studentName} onChange={(e) => setStudentName(e.target.value)} placeholder="e.g., Abdullah" />
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="class-name">Class</Label>
+                    <Input id="class-name" value={className} onChange={(e) => setClassName(e.target.value)} placeholder="e.g., Class 3" />
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="place">Place</Label>
+                    <Input id="place" value={place} onChange={(e) => setPlace(e.target.value)} placeholder="e.g., Madinah" />
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="photo-upload">Student Photo</Label>
+                    <Input id="photo-upload" type="file" accept="image/*" onChange={handlePhotoUpload} className="text-sm file:text-sm file:mr-2 file:py-1 file:px-2 file:rounded-full file:border-0 file:bg-muted file:text-muted-foreground hover:file:bg-primary/20"/>
+                  </div>
                 </div>
               </CardContent>
             </Card>
